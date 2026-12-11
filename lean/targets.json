@@ -24,6 +24,30 @@
           "value": "该猜想研究 Gy 所指定的 B 型输入下，两项完全齐次对称多项式三重乘积之差的逐系数非负性，将原文的计数组合不等式扩展到特定多项式族。"
         }
       },
+      "review": {
+        "boundary_cases": "Both equality boundaries in the index triple give cancellation by the degree-zero convention and commutativity. The constant coefficient and all indices beyond the support are included.",
+        "correspondence": {
+          "conclusion": "The first triple product minus the second triple product has nonnegative integer coefficients at every degree.",
+          "correspondence": "The finite sum, successor indexing, homogeneous evaluation, order guards, six factors, subtraction and universal coefficient inequality implement the second-kind type B analogue.",
+          "definitions": "The input sums even powers through twice the index. The complete homogeneous polynomial uses all weakly increasing tuples in the prefix starting at the first term, with degree-zero value one. The source summation bounds, degree and recurrence establish the intended final subscript.",
+          "hypotheses": "The polynomial variable is an indeterminate. Every integer triple satisfying the stated order is permitted, including both equality boundaries, with the smallest index at least one.",
+          "reviewer": "site-review-lVyQnyuMPGjjdrwZmKPgybr1yfykLZGI6EVlDYbaV3E",
+          "scope": "Gy’s type B sentence supplies the specialization of the homogeneous branch. The first-kind branch and the coefficient log-concavity questions in the following discussion impose separate conditions.",
+          "source_statement": "On printed page 15, Gy proposes the type B analogue immediately after Conjecture 5.2. This target is its second-kind clause, using the homogeneous difference defined on the same page."
+        },
+        "dependencies": "The local expressions use Mathlib finite sums, integer polynomials, complete homogeneous symmetric polynomials and their evaluation. The statement uses Gy’s explicit input and definitions.",
+        "domains": "All sequence and coefficient indices are natural numbers in Lean. The source triple is positive by its guards. The difference is formed over integer polynomials in a formal indeterminate.",
+        "evidence": {
+          "audit_sha256": "d40b044a2f5eb4dc45ad8866b20df21400ce27cbbc2ef577e60bea3259357ed9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "420c56a2281ddf3b80b1006769b8121e72b0853e606a58ce2366ca1b3c9b18d0"
+        },
+        "nonvacuity": "The ordered range includes the triple three, two and one. At that triple the type B difference evaluates to ten at the indeterminate equal to one.",
+        "preparer": "site-publication-7af561a4e0c02f3f55b4d5ff88dfd6fd27dfd946",
+        "reviewer": "site-review-lVyQnyuMPGjjdrwZmKPgybr1yfykLZGI6EVlDYbaV3E",
+        "source_sha256": "772f952b9c4066fc50cd105365e782dec81471ff397bcc4937762f892144e33c",
+        "target_digest": "07141a31ad6da30a9cd4ef1abde6b752ab68b6493c113724bfc582d7f0034327"
+      },
       "source": {
         "authors": [
           "René Gy"
@@ -34,7 +58,7 @@
         "revision": "7af561a4e0c02f3f55b4d5ff88dfd6fd27dfd946",
         "sha256": "772f952b9c4066fc50cd105365e782dec81471ff397bcc4937762f892144e33c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "07141a31ad6da30a9cd4ef1abde6b752ab68b6493c113724bfc582d7f0034327"
     }
   }

@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At the first source index the input has the constant and degree-two terms. Lean defines an unused zero-index input to make the function total.",
+      "clause": "type-b-input",
+      "conclusion": "The Lean input has coefficient one at the designated even powers and coefficient zero elsewhere.",
+      "definitions": "Finset.range at the successor of the index enumerates exactly the summation indices from zero through the displayed upper bound.",
+      "dependencies": "The expression uses the integer polynomial indeterminate, natural exponentiation and a finite sum over a natural range.",
+      "hypotheses": "The polynomial variable is an indeterminate. The successor used by the prefix ensures that a positive source index is always evaluated.",
+      "nonvacuity": "The first prefix contains the first input polynomial with constant coefficient one, giving a nonempty sequence of actual polynomials.",
+      "quantifiers": "The input is specified at every positive sequence index and each finite sum includes all exponents from zero through twice the index in even steps.",
+      "scope_and_credit": "René Gy specified this even-power input immediately after Conjecture 5.2 on printed page 15.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero is the empty product with value one. A prefix of length one allows repeated uses of its single input in every positive degree.",
+      "clause": "complete-homogeneous-prefix",
+      "conclusion": "The local function computes the complete homogeneous symmetric polynomial in the indicated input prefix over the integer polynomial ring.",
+      "definitions": "Evaluation of the complete homogeneous polynomial at the successor of each finite index supplies precisely the degree-many products in the source definition.",
+      "dependencies": "This definition uses Mathlib complete homogeneous symmetric polynomials and evaluation at the finite family of input polynomials.",
+      "hypotheses": "The ordered index guards keep the evaluated prefix lengths positive and make every degree subtraction nonnegative.",
+      "nonvacuity": "With length one and degree two the construction gives the square of the first input, exhibiting the weakly increasing index convention.",
+      "quantifiers": "The prefix is defined for every positive length and the homogeneous polynomial for every natural degree. Repeated tuple indices are included.",
+      "scope_and_credit": "Gy defines the prefixes and polynomials on printed page 5. The specified degree, summation bounds and recurrence identify the last tuple factor despite the printed indexing typo.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both adjacent equalities are allowed. Either equality leads to cancellation of the two products using the degree-zero convention.",
+      "clause": "ordered-index-range",
+      "conclusion": "The coefficient assertion applies to each index triple within the full range stated by the author.",
+      "definitions": "The three guards make every degree subtraction agree with nonnegative integer subtraction and keep each prefix length positive.",
+      "dependencies": "This clause uses the order and subtraction on natural numbers and imposes no conditions on evaluation of the polynomial variable.",
+      "hypotheses": "The lower bound of one is imposed on the smallest index. The remaining bounds enforce that all three indices are positive and ordered.",
+      "nonvacuity": "The triple with largest index three, middle index two and smallest index one satisfies the guards and has three distinct indices.",
+      "quantifiers": "The statement ranges over all integer triples satisfying the three non-strict bounds. Lean ranges over the corresponding natural indices.",
+      "scope_and_credit": "Gy gives the index range explicitly in Conjectures 5.1 and 5.2 on printed page 15. His type B analogue inherits it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the middle equals the largest index, the first degree is zero and the other two factors swap order. The smallest equals middle case cancels using the degree-zero second factor.",
+      "clause": "homogeneous-triple-product-difference",
+      "conclusion": "The target keeps the sign and the six degree and prefix pairs of the displayed homogeneous difference.",
+      "definitions": "The positive summand uses the middle prefix, the smallest prefix and its successor. The subtracted summand uses the successors of the middle and smallest prefixes and the smallest prefix itself.",
+      "dependencies": "The products use the local complete homogeneous polynomial function. All terms belong to the same commutative integer polynomial ring.",
+      "hypotheses": "The index guards make all degree and prefix arguments admissible. Polynomial subtraction is taken in the integer coefficient ring.",
+      "nonvacuity": "For the indices three, two and one, the value at the indeterminate equal to one is ten. The type A input gives three at the same indices.",
+      "quantifiers": "Both triple products are formed at each admissible triple. They use the same ordered list of degrees derived from the differences of the indices.",
+      "scope_and_credit": "The six-factor template is Gy’s homogeneous display in Conjecture 5.1. The type B sentence after Conjecture 5.2 provides its fixed input.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero is included and coefficients beyond the support are zero. The zero polynomial satisfies the same predicate.",
+      "clause": "all-coefficients-nonnegative",
+      "conclusion": "Every selected integer coefficient must be at least zero, giving precisely membership in the polynomials with natural coefficients.",
+      "definitions": "The coefficient operator selects the coefficient of the corresponding power of the variable in the difference of the two integer polynomials.",
+      "dependencies": "The target compares integer coefficients in their usual order. The coefficient ring permits subtraction before the comparison.",
+      "hypotheses": "The only guards impose the ordered triple. The variable is formal and the coefficient index can be any natural number.",
+      "nonvacuity": "At the admissible indices three, two and one the polynomial evaluates to ten at one, giving a nonzero case in the asserted range.",
+      "quantifiers": "The coefficient index ranges over all natural numbers for every index triple covered by the statement.",
+      "scope_and_credit": "The second-kind clause of Gy’s Conjecture 5.2 uses natural coefficient membership. Its type B analogue carries the same conclusion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "420c56a2281ddf3b80b1006769b8121e72b0853e606a58ce2366ca1b3c9b18d0",
+  "repository": "lean4human/L4H-20261211-034439-4CCB-GyTypeBSecondKindStirlingDifferenceCoefficientNonnegativity",
+  "reviewer_operation": "site-review-lVyQnyuMPGjjdrwZmKPgybr1yfykLZGI6EVlDYbaV3E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Gy proposes a type B analogue after the two clauses of Conjecture 5.2. The frozen target includes the entire second-kind clause for the even-power input on printed page 15. It keeps the first-variable convention and complete homogeneous definition from printed page 5, the full ordered index range, all six degree and prefix pairs in their signed order, and nonnegativity of every coefficient. The following coefficient log-concavity discussion poses a separate question.",
+  "source_digest": "772f952b9c4066fc50cd105365e782dec81471ff397bcc4937762f892144e33c",
+  "target_id": "proposition"
+}
