@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-034439-4CCB-GyTypeBSecondKindStirlingDifferenceCoefficientNonnegativity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Use the type B polynomial input specified by Gy,\n$$x_i(q)=\\sum_{r=0}^{i}q^{2r}\\qquad(i\\ge 1),$$\nand write $X_m=(x_1(q),\\ldots,x_m(q))$ for each $m\\ge 1$. The complete homogeneous symmetric polynomials in this prefix are defined by $h_0(X_m)=1$ and, for $d\\ge 1$,\n$$h_d(X_m)=\\sum_{1\\le i_1\\le\\cdots\\le i_d\\le m}x_{i_1}(q)\\cdots x_{i_d}(q).$$\n\nFor every $1\\le j\\le p\\le n$, prove that\n$$\n\\begin{aligned}\nH_B^{n,p,j}(q)={}&h_{n-p}(X_p)h_{p-j}(X_j)h_{n-j}(X_{j+1})\\\\\n&-h_{n-p}(X_{p+1})h_{p-j}(X_{j+1})h_{n-j}(X_j)\n\\end{aligned}\n$$\nhas nonnegative integer coefficients, that is, $H_B^{n,p,j}(q)\\in\\mathbb{N}[q]$.",
+          "title": "Gy’s type B conjecture on nonnegative coefficients of second-kind q-Stirling triple-product differences",
+          "value": "This conjecture tests coefficientwise positivity of the difference of two triple products of complete homogeneous symmetric polynomials for Gy’s particular type B input. It extends the enumerative inequality studied in the paper to a specific polynomial family."
+        },
+        "zh": {
+          "statement": "沿用 Gy 给出的 B 型多项式输入\n$$x_i(q)=\\sum_{r=0}^{i}q^{2r}\\qquad(i\\ge 1),$$\n对每个 $m\\ge 1$，记 $X_m=(x_1(q),\\ldots,x_m(q))$。此前缀上的完全齐次对称多项式定义为 $h_0(X_m)=1$，并且对 $d\\ge 1$，\n$$h_d(X_m)=\\sum_{1\\le i_1\\le\\cdots\\le i_d\\le m}x_{i_1}(q)\\cdots x_{i_d}(q).$$\n\n证明对所有 $1\\le j\\le p\\le n$，多项式\n$$\n\\begin{aligned}\nH_B^{n,p,j}(q)={}&h_{n-p}(X_p)h_{p-j}(X_j)h_{n-j}(X_{j+1})\\\\\n&-h_{n-p}(X_{p+1})h_{p-j}(X_{j+1})h_{n-j}(X_j)\n\\end{aligned}\n$$\n的每个系数都是非负整数，即 $H_B^{n,p,j}(q)\\in\\mathbb{N}[q]$。",
+          "title": "Gy 的 B 型第二类 q-Stirling 数三重乘积差系数非负猜想",
+          "value": "该猜想研究 Gy 所指定的 B 型输入下，两项完全齐次对称多项式三重乘积之差的逐系数非负性，将原文的计数组合不等式扩展到特定多项式族。"
+        }
+      },
+      "source": {
+        "authors": [
+          "René Gy"
+        ],
+        "locator": "Integers 26 (2026), A108, Section 5, printed page 15, the sentence immediately following Conjecture 5.2. The homogeneous symmetric polynomial difference is defined in Conjecture 5.1 on the same page and the prefix convention is given in Section 3, printed page 5.",
+        "path": "README.md",
+        "prior_credit": "René Gy proposed the type B analogue and specified its polynomial input. Gy cites B. E. Sagan and J. P. Swanson for the surrounding type B Stirling number discussion. The triple-product coefficient nonnegativity conjecture is attributed to Gy.",
+        "revision": "7af561a4e0c02f3f55b4d5ff88dfd6fd27dfd946",
+        "sha256": "772f952b9c4066fc50cd105365e782dec81471ff397bcc4937762f892144e33c"
+      },
+      "state": "preparing",
+      "target_digest": "07141a31ad6da30a9cd4ef1abde6b752ab68b6493c113724bfc582d7f0034327"
+    }
+  }
 }
