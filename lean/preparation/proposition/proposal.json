@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Use the type B polynomial input specified by Gy,\n$$x_i(q)=\\sum_{r=0}^{i}q^{2r}\\qquad(i\\ge 1),$$",
+      "id": "type-b-input",
+      "lean_fragment": "  let x : ℕ → Polynomial ℤ :=\n    fun i => Finset.sum (Finset.range (i + 1))\n      (fun r : ℕ => (Polynomial.X : Polynomial ℤ) ^ (2 * r))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and write $X_m=(x_1(q),\\ldots,x_m(q))$ for each $m\\ge 1$. The complete homogeneous symmetric polynomials in this prefix are defined by $h_0(X_m)=1$ and, for $d\\ge 1$,\n$$h_d(X_m)=\\sum_{1\\le i_1\\le\\cdots\\le i_d\\le m}x_{i_1}(q)\\cdots x_{i_d}(q).$$",
+      "id": "complete-homogeneous-prefix",
+      "lean_fragment": "  let h : ℕ → ℕ → Polynomial ℤ :=\n    fun m d =>\n      MvPolynomial.eval (fun i : Fin m => x (i.val + 1))\n        (MvPolynomial.hsymm (Fin m) (Polynomial ℤ) d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $q$ be an indeterminate and let $n,p,j$ be arbitrary integers satisfying $1\\le j\\le p\\le n$.",
+      "id": "ordered-index-range",
+      "lean_fragment": "  ∀ n p j : ℕ, 1 ≤ j → j ≤ p → p ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\nH_B^{n,p,j}(q)={}&h_{n-p}(X_p)h_{p-j}(X_j)h_{n-j}(X_{j+1})\\\\\n&-h_{n-p}(X_{p+1})h_{p-j}(X_{j+1})h_{n-j}(X_j)\n\\end{aligned}\n$$",
+      "id": "homogeneous-triple-product-difference",
+      "lean_fragment": "      0 ≤ (h p (n - p) * h j (p - j) * h (j + 1) (n - j) -\n        h (p + 1) (n - p) * h (j + 1) (p - j) * h j (n - j)).coeff k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "has nonnegative integer coefficients, that is, $H_B^{n,p,j}(q)\\in\\mathbb{N}[q]$.",
+      "id": "all-coefficients-nonnegative",
+      "lean_fragment": "    ∀ k : ℕ,\n      0 ≤ (h p (n - p) * h j (p - j) * h (j + 1) (n - j) -\n        h (p + 1) (n - p) * h (j + 1) (p - j) * h j (n - j)).coeff k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7af561a4e0c02f3f55b4d5ff88dfd6fd27dfd946",
+  "reading": {
+    "en": {
+      "contribution": "The formal target fixes Gy’s even-power input, uses prefixes beginning with the first term, and states the nonnegativity of every coefficient throughout the full index range.",
+      "credit": "René Gy posed the type B analogue after Conjecture 5.2 in his 2026 paper On Certain Products of Three Stirling Numbers. He cites Bruce E. Sagan and Joshua P. Swanson for the surrounding discussion of type B Stirling numbers and their coefficient properties.",
+      "motivation": "Gy’s conjecture asks whether the difference of two triple products of complete homogeneous symmetric polynomials has nonnegative coefficients for his type B input. It extends the second-kind Stirling inequality to a family of polynomials built from even powers of the indeterminate.",
+      "statement": "Use the type B polynomial input specified by Gy,\n$$x_i(q)=\\sum_{r=0}^{i}q^{2r}\\qquad(i\\ge 1),$$\nand write $X_m=(x_1(q),\\ldots,x_m(q))$ for each $m\\ge 1$. The complete homogeneous symmetric polynomials in this prefix are defined by $h_0(X_m)=1$ and, for $d\\ge 1$,\n$$h_d(X_m)=\\sum_{1\\le i_1\\le\\cdots\\le i_d\\le m}x_{i_1}(q)\\cdots x_{i_d}(q).$$\n\nFor every $1\\le j\\le p\\le n$, prove that\n$$\n\\begin{aligned}\nH_B^{n,p,j}(q)={}&h_{n-p}(X_p)h_{p-j}(X_j)h_{n-j}(X_{j+1})\\\\\n&-h_{n-p}(X_{p+1})h_{p-j}(X_{j+1})h_{n-j}(X_j)\n\\end{aligned}\n$$\nhas nonnegative integer coefficients, that is, $H_B^{n,p,j}(q)\\in\\mathbb{N}[q]$.",
+      "title": "Gy’s type B conjecture on nonnegative coefficients of second-kind q-Stirling triple-product differences"
+    },
+    "zh": {
+      "contribution": "形式化采用 Gy 给出的偶次幂输入，变量前缀从第一项开始，并对原问题允许的全部指标要求差多项式的每个系数非负。",
+      "credit": "René Gy 在发表于 2026 年的论文《On Certain Products of Three Stirling Numbers》中紧接猜想 5.2 提出 B 型类似猜想。原文引用 Bruce E. Sagan 和 Joshua P. Swanson 讨论 B 型斯特林数及其系数性质。",
+      "motivation": "Gy 的猜想考察指定的 B 型输入下，两项完全齐次对称多项式三重乘积之差的每个系数是否非负。输入由不定元的偶次幂构成，把第二类斯特林数不等式推广到一族多项式。",
+      "statement": "沿用 Gy 给出的 B 型多项式输入\n$$x_i(q)=\\sum_{r=0}^{i}q^{2r}\\qquad(i\\ge 1),$$\n对每个 $m\\ge 1$，记 $X_m=(x_1(q),\\ldots,x_m(q))$。此前缀上的完全齐次对称多项式定义为 $h_0(X_m)=1$，并且对 $d\\ge 1$，\n$$h_d(X_m)=\\sum_{1\\le i_1\\le\\cdots\\le i_d\\le m}x_{i_1}(q)\\cdots x_{i_d}(q).$$\n\n证明对所有 $1\\le j\\le p\\le n$，多项式\n$$\n\\begin{aligned}\nH_B^{n,p,j}(q)={}&h_{n-p}(X_p)h_{p-j}(X_j)h_{n-j}(X_{j+1})\\\\\n&-h_{n-p}(X_{p+1})h_{p-j}(X_{j+1})h_{n-j}(X_j)\n\\end{aligned}\n$$\n的每个系数都是非负整数，即 $H_B^{n,p,j}(q)\\in\\mathbb{N}[q]$。",
+      "title": "Gy 的 B 型第二类 q-Stirling 数三重乘积差系数非负猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-034439-4CCB-GyTypeBSecondKindStirlingDifferenceCoefficientNonnegativity",
+  "review_scope": {
+    "boundary_cases": "Both equality boundaries in the index triple give cancellation by the degree-zero convention and commutativity. The constant coefficient and all indices beyond the support are included.",
+    "correspondence": {
+      "conclusion": "The first triple product minus the second triple product has nonnegative integer coefficients at every degree.",
+      "correspondence": "The finite sum, successor indexing, homogeneous evaluation, order guards, six factors, subtraction and universal coefficient inequality implement the second-kind type B analogue.",
+      "definitions": "The input sums even powers through twice the index. The complete homogeneous polynomial uses all weakly increasing tuples in the prefix starting at the first term, with degree-zero value one. The source summation bounds, degree and recurrence establish the intended final subscript.",
+      "hypotheses": "The polynomial variable is an indeterminate. Every integer triple satisfying the stated order is permitted, including both equality boundaries, with the smallest index at least one.",
+      "reviewer": "site-review-lVyQnyuMPGjjdrwZmKPgybr1yfykLZGI6EVlDYbaV3E",
+      "scope": "Gy’s type B sentence supplies the specialization of the homogeneous branch. The first-kind branch and the coefficient log-concavity questions in the following discussion impose separate conditions.",
+      "source_statement": "On printed page 15, Gy proposes the type B analogue immediately after Conjecture 5.2. This target is its second-kind clause, using the homogeneous difference defined on the same page."
+    },
+    "dependencies": "The local expressions use Mathlib finite sums, integer polynomials, complete homogeneous symmetric polynomials and their evaluation. The statement uses Gy’s explicit input and definitions.",
+    "domains": "All sequence and coefficient indices are natural numbers in Lean. The source triple is positive by its guards. The difference is formed over integer polynomials in a formal indeterminate.",
+    "nonvacuity": "The ordered range includes the triple three, two and one. At that triple the type B difference evaluates to ten at the indeterminate equal to one.",
+    "preparer": "site-publication-7af561a4e0c02f3f55b4d5ff88dfd6fd27dfd946",
+    "reviewer": "site-review-lVyQnyuMPGjjdrwZmKPgybr1yfykLZGI6EVlDYbaV3E",
+    "source_sha256": "772f952b9c4066fc50cd105365e782dec81471ff397bcc4937762f892144e33c",
+    "target_digest": "07141a31ad6da30a9cd4ef1abde6b752ab68b6493c113724bfc582d7f0034327"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "René Gy"
+    ],
+    "locator": "Integers 26 (2026), A108, Section 5, printed page 15, the sentence immediately following Conjecture 5.2. The homogeneous symmetric polynomial difference is defined in Conjecture 5.1 on the same page and the prefix convention is given in Section 3, printed page 5.",
+    "path": "README.md",
+    "prior_credit": "René Gy proposed the type B analogue and specified its polynomial input. Gy cites B. E. Sagan and J. P. Swanson for the surrounding type B Stirling number discussion. The triple-product coefficient nonnegativity conjecture is attributed to Gy.",
+    "revision": "7af561a4e0c02f3f55b4d5ff88dfd6fd27dfd946",
+    "sha256": "772f952b9c4066fc50cd105365e782dec81471ff397bcc4937762f892144e33c"
+  },
+  "source_digest": "772f952b9c4066fc50cd105365e782dec81471ff397bcc4937762f892144e33c",
+  "sources": {
+    "README.md": {
+      "sha256": "772f952b9c4066fc50cd105365e782dec81471ff397bcc4937762f892144e33c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let x : ℕ → Polynomial ℤ :=\n    fun i => Finset.sum (Finset.range (i + 1))\n      (fun r : ℕ => (Polynomial.X : Polynomial ℤ) ^ (2 * r))\n  let h : ℕ → ℕ → Polynomial ℤ :=\n    fun m d =>\n      MvPolynomial.eval (fun i : Fin m => x (i.val + 1))\n        (MvPolynomial.hsymm (Fin m) (Polynomial ℤ) d)\n  ∀ n p j : ℕ, 1 ≤ j → j ≤ p → p ≤ n →\n    ∀ k : ℕ,\n      0 ≤ (h p (n - p) * h j (p - j) * h (j + 1) (n - j) -\n        h (p + 1) (n - p) * h (j + 1) (p - j) * h j (n - j)).coeff k\n",
+    "state": "preparing",
+    "target_digest": "07141a31ad6da30a9cd4ef1abde6b752ab68b6493c113724bfc582d7f0034327"
+  },
+  "target_id": "proposition"
+}
